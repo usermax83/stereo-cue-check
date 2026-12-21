@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Stereo Cue Check · Left, right and center audio test</title>
+  <meta name="description" content="Play a 12-second stereo channel test or download the WAV. Listen for two notes on the left, three on the right, then three in the center.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="signal.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 11v6m7-13v20m7-17v14" stroke="#284de2"/><path d="M24 3v22m7-14v6" stroke="#d74a18"/></svg>Stereo Cue Check</strong>
+    <span class="spec">48 kHz · 16 bit</span>
+  </header>
+  <main>
+    <h1>Check your stereo.</h1>
+    <p class="lead">Start at low volume. Listen for two notes on the left, then three on the right.</p>
+    <section aria-label="Stereo player" id="deck">
+      <div class="readout">
+        <div class="speaker left" aria-hidden="true">L</div>
+        <div class="display">
+          <strong id="stage" role="status">Ready</strong>
+          <span class="clock"><span id="time">0:00</span> / 0:12</span>
+        </div>
+        <div class="speaker right" aria-hidden="true">R</div>
+      </div>
+      <ol aria-label="Expected audio sequence">
+        <li><progress aria-label="Left" value="0" max="3"></progress>Left<small>2 notes</small></li>
+        <li><progress aria-label="Right" value="0" max="3"></progress>Right<small>3 notes</small></li>
+        <li><progress aria-label="Center" value="0" max="3"></progress>Center<small>3 notes</small></li>
+        <li><progress aria-label="Silence" value="0" max="3"></progress>Silence<small>3 seconds</small></li>
+      </ol>
+      <div class="controls">
+        <button id="toggle" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M4 2v16l14-8z"/><path class="pause" d="M4 2h4v16H4zm8 0h4v16h-4z"/></svg>
+          <span>Play test</span>
+        </button>
+        <button id="reset" disabled>Reset</button>
+        <a id="save" download="stereo-cue-check.wav" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 16v2h14v-2"/></svg>Download WAV
+        </a>
+      </div>
+      <audio id="audio" preload="none"></audio>
+      <noscript>Enable JavaScript to generate the test sound on your device.</noscript>
+      <p role="alert" id="error" hidden></p>
+    </section>
+    <details>
+      <summary>How do I check a recording?</summary>
+      <p>Start a stereo recording of your computer audio, play the whole test, then listen back. The first two notes should be on the left alone, the next three on the right alone. The final three rising notes should sound centered. Listen for unexpected noise during the last three seconds.</p>
+      <p>You can also import the WAV into an editor and compare the two tracks. The center notes have identical samples on both channels. The last three seconds contain zeros.</p>
+    </details>
+    <details>
+      <summary>Why do both sides sound the same?</summary>
+      <p>Try stereo headphones and check the left and right labels. A mono output, a mono recording track or a single speaker can combine both sides. If the original sounds correct but the recording does not, check your capture and export settings.</p>
+    </details>
+  </main>
+  <footer>
+    <span>The display follows the test file. This page never uses your microphone.</span>
+    <a href="https://github.com/usermax83/stereo-cue-check">Source &amp; tests</a>
+  </footer>
+</body>
+</html>
